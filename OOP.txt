@@ -1,0 +1,462 @@
+Problems without using oop
+
+1. Need a lot of independent variable to represent one student
+
+2.If  i pass the student to a function i need to pass all 4 variables
+
+3. Ineed to create new set of variable for new student
+
+4.No authority over data
+
+-----------------------------------------
+Object Oriented Programming Language (Java)
+
+Object Represent Real world entity/Object 
+
+lile : Student , Animal , Car, Bike, Motor and so on......
+
+these are real world objects 
+Objects : have physical or virtual existance
+
+in java Object represent or created 
+
+Student s1  = new Student();
+
+new keyword : allocate memory to s1 and address as per characeristics in heap
+s1 : is reffernece variable which stored in stack and point to the address of object which stored in heap memory
+
+----------------------------------------------------
+
+class : is blueprint of an object we can multiple object from class is like a map 
+class Student{
+name;
+age;
+id;
+college;
+}
+
+class Can contain charcatristic/data
+and behaviuors like do somethin g , eating, sleeping, running
+
+
+------------------------------------------------
+Constructor : this is special method use to intialize the object 
+
+1. same as class name
+2. no return type and no void
+3. automatically called by when object created or runtime
+3. it can be overloaded
+
+-----------------------------------------------
+Objects deep dive
+call by value 
+
+call by reference
+Shallow copy
+shallow copy main ye hota hai ke hum object create nhi kerte balke ek reference variable banate hain or use dusre object ki taraf point kerwa dete hain changes refelect in both
+Deep copy 
+deep copy main hum Ek new object banate hain or us main kisi or object ki detail copy ker dete hain  changes not reflect in both 
+
+--------------------------------------------
+Access Modifiar
+
+---> who have access to
+
+1.default --( same packege , same class, another class )
+2.public -- ( same packge , another pakcge, outside the class , inside the class )
+3.protected -- ( same class , same packge in case of chlid class )
+4.private -- ( access in only same class )
+
+Packege
+A packge of group similar classes/Interfaces together.
+
+
+setter and getter
+
+---------------------------------------------
+Inheritance
+
+types of Inheritance
+
+1.Single Inheritance
+
+	A
+             |
+            B
+
+2.Multilevel Inheritance
+
+	A
+          /    
+         B 
+         /
+         C
+
+3.Heirarichal Inheritance
+
+           A
+          /    \
+         B     C
+         
+
+4.Multiple Inheritance (NOT SOPPOTED IN JAVA)
+
+	A
+          /    \
+         B    C
+          \      /
+             A
+also Called as Daimend Problem in java
+     due to ambiguite
+
+but we can achieve using Interfaces
+
+-----------------------------------------------------
+
+
+Abstraction And PolyMorphism
+
+hiden implemented detail
+what rather than how
+
+Abstracction tell what something does rather than how does
+
+Abstraction uses --> Famileis and similar object
+
+Abstraction set first abstract keyword 
+you can not instantiate Abstraction class 
+
+
+
+
+Poly = Many
+Morphism = Forms
+
+
+
+--------------------------------------------------
+
+Simple Answer Pillars of OOPS
+
+oop -> it simulate real world as human think about it using classes and Objects
+
+class --> Class is blue print to create multiple object
+
+object --> Object is real world entity or runtime entity , physical or virtual entity
+
+WE Acheive theis all using oop 4 pillars
+
+Inheritense  = > if one class inherite antoher class which aquire her properties (kinds of inheritence, single, multilevel, multiple(Daimond problem) , heirarical);
+
+Encasulation == > encasuled all data together in one unit using access modifier (on data secuirty , who have access);
+
+Abstraction == > low level Abstarction we can achieve using inheritense also but there is High level Abstarction which implemented using Abstract classes and Interfaces
+Abstract classes == > tell partial what because they can implemented method they also tell some time how;
+Interfaces ==> interface responsibltites ,capabilteis, roles , also says as contract tell pure what  not implementation but it can also can define default methods in new java version
+
+PolyMorphism => One real world object have many form as per her role -- static method cant override , final method can't override and also private and final class no anyone can extend it;
+
+Method Overloading  = compile Time PolyMorphism decide dureing compileation function same name differrent arguments
+Method Overriding  = runTime PolyMorphism decide during rutime when object created
+
+
+-------------------------------------------------------
+Wrapper classes in java
+
+these type class use to make java 100% percent object Oriented Programming langueaeg
+Collection framework always work on object and class not primitive data types
+
+wrapper classes use method
+
+
+int  - Integer
+float - Float
+double - Double 
+char  - Character
+Boolean  - Boolean
+
+
+Autoboxing
+
+int ---> Integer
+int x = 10;
+Integer y = x;
+
+
+
+Unboxing
+
+Integer x = 10; // Integer.valueOf(10);
+int y = x;//x.intValue();
+
+--------------------------------------------------
+
+POJO CLASSES
+
+Hard coded Bussiness logic not
+
+only getter/setter
+varaible
+constructor
+
+
+Anemic model simple pojo
+
+Rich Domain
+model 
+
+some bussiness logic
+builder patterns
+
+-------------------------------------------
+Nested classes in java 
+
+1.STATIC NESTED
+
+/*
+
+not need inctance of classs
+
+class can be instantiated like normal class
+
+class can access on,y static member of outer class 
+
+can access non static memebr by refernce of outer class
+
+just like normal class and can do anything an outer class does
+
+can extend, can imlplement interface like normal classes
+
+((((((((((((use cases))))))))))
+
+as helper class fro any outer classs
+
+Builder desing pattern 
+
+static nested class uses more
+
+if you want to have static methods  inside a nested class
+
+Request /Response DTO
+
+
+
+public class Nested_Classes {
+    public static void main(String[] args) {
+
+//        Outer outer = new Outer();
+//        Outer.Inner inner = new Outer.Inner();
+//        inner.fun(outer);
+
+        Outer outer = new Outer("Jahangeer" , 21);
+
+        Outer.Inner inner = new Outer.Inner();
+        inner.print(outer);
+
+    }
+}
+
+
+class Outer{
+
+    private  static int x = 500;
+    //static inner class
+    private int y = 300;
+
+
+    private static String name;
+    private static int age;
+    private final String campus = "Laaar Campus";
+
+    Outer(String name, int age){
+       this. name = name;
+        this.age = age;
+    }
+    //.............
+    static class Inner{
+
+        Outer outer;
+        void fun(){
+
+            System.out.println("Hello : " + x);
+            System.out.println(outer.y);
+        }
+
+        void print(Outer outer){
+            System.out.println("Campus is  :" + outer.campus);
+            System.out.println("Name is  : "  + name);
+            System.out.println("Age is  : " + age);
+        }
+    }
+
+} 
+
+-----------
+class Outer{
+
+    private static String name;
+    private static int age;
+    private final static String campus = "Badin campus";
+
+    Outer(String name, int age){
+        this.name  = name;
+        this.age = age;
+    }
+
+
+    static class Inner{
+
+        //Outer outer; via refernece you can always call
+        void print(){
+            System.out.println("Campus is  :  " + campus);
+            System.out.println("Name is  : " + name);
+            System.out.println("Age is  : " + age);
+        }
+    }
+}
+public class Nested_Classes {
+
+    public static void main(String[] args) {
+
+        Outer o = new Outer("Jahangeer" , 21);
+        Outer.Inner inner = new Outer.Inner();
+
+
+        inner.print();
+    }
+}
+
+*/
+
+2.INNER CLASS
+
+
+any class which have non static class which is inner class
+
+we can use both non static and static methods in inner class 
+
+
+1
+
+Outer outer   = new Outer();
+
+Outer.Inner inner =  outer.new Inner();
+
+2
+
+Outer.Inner inner = new Outer().new Inner();
+
+
+3.LOCAL CLASS
+
+we can aslo creat in cnstructor,method,function 
+
+effectively final
+
+class Outer{
+
+void greet(){
+
+class Local{
+ 
+void sayHello(){
+
+}  
+
+
+}
+Local l1 = new Local();
+l1.sayHello(); 
+
+}
+
+}
+
+4.ANONYMOUS CLASS
+
+without name class is Anonymous classs
+
+//Anonymous class
+//without name
+
+class Person{
+
+    void introduce(){
+        System.out.println("Hi I am jahangir!!");
+    }
+}
+
+//class Guest extends Person{
+//
+//    @Override
+//    void  introduce(){
+//        System.out.println("Hello I am jahangir's Guest!!");
+//    }
+//}
+
+public class Anonymous_Class {
+    public static void main(String[] args) {
+
+//        Person p1 = new Person();
+//
+//        p1.introduce();
+
+
+//        Person p2 = new Guest();
+//        p2.introduce();
+
+        //Anonymous Class
+        Person p2 = new Person(){
+
+            String name = "Jahangeer";
+            @Override
+            void introduce(){
+                greet();
+                System.out.println("Hello  : " + name);
+                System.out.println("Hi I am jahangir's guest!!");
+            }
+
+            void greet(){
+                System.out.println("Hello jahan  !!");
+            }
+        };
+
+        p2.introduce();
+
+
+
+
+    }
+}
+
+
+
+not constructor
+hum is main wo method call ker sakte hain Jo us class Main hain
+agar hum alag method banate hain anonymous class main to use us emthod ke ander call kerna hoga jo us class ka hoga
+
+hum ismain variable bhi bana sakte hain 
+we can not create constructor b/c construct have same class name and this will help in creating object both not have in anonymous classs
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Immutable / Unmodifieabl
+once creaetd not changebale
+
+Rules of immutable object
+
+-->Mark my class as final
+-->varibale private and final
+-->no setters
+
+
+
+
+
+
+
+
+
+
+
+
+
